@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Twitch Code Catcher</title>
+  </head>
+  <body>
+    <h2>🌈 Twitch 回傳內容</h2>
+    <div id="result"></div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+
+      if (code) {
+        document.getElementById("result").innerText = "✅ Twitch 授權成功，取得 code：\n" + code;
+      } else if (error) {
+        document.getElementById("result").innerText = "❌ Twitch 授權失敗：" + error;
+      } else {
+        document.getElementById("result").innerText = "⚠️ 沒有收到 code 或錯誤參數";
+      }
+    </script>
+  </body>
+</html>
